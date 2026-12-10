@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="d">Used only to lock the screen when root and Shizuku are unavailable. It does not read screen content.</string><string name="w">Invisible lock button</string></resources>

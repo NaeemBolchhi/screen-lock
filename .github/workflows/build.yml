@@ -1,0 +1,29 @@
+name: Build APK
+
+# Manual runs only: nothing is built on push or merge.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build release APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: bash build.sh "${{ github.run_number }}"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/ScreenLock-*-universal.apk
+          archive: false
+          if-no-files-found: error

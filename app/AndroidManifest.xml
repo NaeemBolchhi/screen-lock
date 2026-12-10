@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version name and build number are added by build.sh -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="nb.screenlock.universal">
+<uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
+<application android:label="Screen Lock" android:icon="@drawable/i" android:allowBackup="false">
+<activity android:name=".M" android:exported="true" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity>
+<provider android:name=".P" android:authorities="nb.screenlock.universal.shizuku" android:exported="true" android:multiprocess="false" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+<service android:name=".A" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+<intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+<meta-data android:name="android.accessibilityservice" android:resource="@xml/a"/>
+</service>
+<service android:name=".T" android:exported="true" android:icon="@drawable/t" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+<intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+</service>
+<receiver android:name=".W" android:exported="true">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+<meta-data android:name="android.appwidget.provider" android:resource="@xml/w"/>
+</receiver>
+</application>
+</manifest>
